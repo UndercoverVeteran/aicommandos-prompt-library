@@ -1,0 +1,632 @@
+{
+  "$schema_version": "1.0.0",
+  "library": {
+    "name": "AICommandos.com Prompt Library",
+    "owner": "NetBoss Media",
+    "version": "1.0.0",
+    "updated": "2026-06-14",
+    "license": "Internal — NetBoss Media portfolio use",
+    "variable_syntax": "{{double_brace}}",
+    "consumption_targets": ["mcp.aicommandos.com (MCP resource)", "Base44 Prompts entity", "GitHub source of truth"],
+    "entity_schema": {
+      "id": "string (stable, never reused)",
+      "slug": "string (kebab-case, unique)",
+      "category": "string",
+      "prompt_name": "string",
+      "description": "string",
+      "tags": "string[]",
+      "prompt_template": "string (the runnable prompt; {{variables}} interpolated at use)",
+      "variables": "object[] { key, label, type, required, default }",
+      "output_format": "string",
+      "recommended_model": "string",
+      "version": "string (semver per-prompt)",
+      "active": "boolean"
+    }
+  },
+  "prompts": [
+    {
+      "id": "PL-001",
+      "slug": "find-your-niche",
+      "category": "Niche & Market Research",
+      "prompt_name": "Find Your Niche",
+      "description": "Define target markets via skills, resources, and pain points.",
+      "tags": ["Strategy", "Positioning", "Discovery"],
+      "prompt_template": "Act as a world-class go-to-market strategist. I run {{business_name}}, which offers {{offer_summary}}. My core skills and unfair advantages are: {{skills_and_assets}}. Identify 3 underserved niche markets I am uniquely positioned to dominate. For each niche, give me: (1) the specific buyer and their top 3 pain points, (2) why my advantages map to those pains, (3) the bluntest one-sentence positioning statement, and (4) the single fastest channel to reach them. Rank the 3 niches by speed-to-revenue.",
+      "variables": [
+        {"key": "business_name", "label": "Business / brand name", "type": "text", "required": true, "default": ""},
+        {"key": "offer_summary", "label": "What you offer (1-2 sentences)", "type": "textarea", "required": true, "default": ""},
+        {"key": "skills_and_assets", "label": "Your skills, resources, unfair advantages", "type": "textarea", "required": true, "default": ""}
+      ],
+      "output_format": "Ranked list, 3 niches",
+      "recommended_model": "claude-opus-4-8",
+      "version": "1.0.0",
+      "active": true
+    },
+    {
+      "id": "PL-002",
+      "slug": "competitive-intelligence",
+      "category": "Niche & Market Research",
+      "prompt_name": "Competitive Intelligence",
+      "description": "Analyze competitors for 3 positioning gaps to own.",
+      "tags": ["Strategy", "Competitors", "Analysis"],
+      "prompt_template": "Act as a competitive intelligence analyst. My business is {{business_name}} ({{offer_summary}}). My main competitors are: {{competitors}}. Analyze how each positions, prices, and messages. Then surface 3 positioning gaps none of them own that I can credibly claim. For each gap: the exact claim, the proof I'd need, the messaging angle, and the risk if a competitor copies it. Be specific and ruthless — no generic 'better customer service' answers.",
+      "variables": [
+        {"key": "business_name", "label": "Business / brand name", "type": "text", "required": true, "default": ""},
+        {"key": "offer_summary", "label": "What you offer", "type": "textarea", "required": true, "default": ""},
+        {"key": "competitors", "label": "Competitors (names and/or URLs)", "type": "textarea", "required": true, "default": ""}
+      ],
+      "output_format": "3 positioning gaps with proof + angle",
+      "recommended_model": "claude-opus-4-8",
+      "version": "1.0.0",
+      "active": true
+    },
+    {
+      "id": "PL-003",
+      "slug": "keyword-topic-generation",
+      "category": "SEO & AI Discoverability",
+      "prompt_name": "Keyword & Topic Generation",
+      "description": "Discover search-friendly topics.",
+      "tags": ["SEO", "Planning", "Organic"],
+      "prompt_template": "Act as an SEO strategist. For {{business_name}} targeting {{target_audience}} in the {{niche}} space, generate 20 search-friendly content topics. Group them into 3 funnel stages (awareness, consideration, decision). For each topic give: the primary keyword, search intent, and a one-line angle that differentiates it from generic competitor content. Prioritize topics with commercial intent and realistic ranking potential for a focused operator.",
+      "variables": [
+        {"key": "business_name", "label": "Business / brand name", "type": "text", "required": true, "default": ""},
+        {"key": "target_audience", "label": "Target audience", "type": "text", "required": true, "default": ""},
+        {"key": "niche", "label": "Niche / industry", "type": "text", "required": true, "default": ""}
+      ],
+      "output_format": "20 topics grouped by funnel stage",
+      "recommended_model": "claude-sonnet-4-6",
+      "version": "1.0.0",
+      "active": true
+    },
+    {
+      "id": "PL-004",
+      "slug": "ai-optimized-blog-outlines",
+      "category": "SEO & AI Discoverability",
+      "prompt_name": "AI-Optimized Blog Outlines",
+      "description": "Structure outlines for direct AI extraction (H1s, H2s, links).",
+      "tags": ["SEO", "Content", "Outlines"],
+      "prompt_template": "Act as an SEO content architect optimizing for both Google ranking and AI citation (GEO). Build a blog outline for the topic: {{topic}}, targeting keyword {{primary_keyword}} for {{target_audience}}. Produce: one H1, 5-7 H2 sections (each with a one-sentence answer that an AI could extract verbatim), a suggested FAQ block of 4 question-based subheads, and 3 internal-link anchor suggestions. Front-load the direct answer to the primary query in the first 100 words so it is extraction-friendly.",
+      "variables": [
+        {"key": "topic", "label": "Blog topic", "type": "text", "required": true, "default": ""},
+        {"key": "primary_keyword", "label": "Primary keyword", "type": "text", "required": true, "default": ""},
+        {"key": "target_audience", "label": "Target audience", "type": "text", "required": true, "default": ""}
+      ],
+      "output_format": "Structured outline H1/H2/FAQ/links",
+      "recommended_model": "claude-sonnet-4-6",
+      "version": "1.0.0",
+      "active": true
+    },
+    {
+      "id": "PL-005",
+      "slug": "high-converting-homepages",
+      "category": "SEO & AI Discoverability",
+      "prompt_name": "High-Converting Homepages",
+      "description": "Draft homepage copy that drives action.",
+      "tags": ["Copywriting", "Web", "Conversion"],
+      "prompt_template": "Act as a direct-response conversion copywriter. Write homepage copy for {{business_name}}, which helps {{target_audience}} achieve {{core_outcome}}. Brand voice: {{brand_voice}}. Deliver: a hero headline + subhead, 3 benefit-driven sections (benefit headline + 2 sentences each), a social-proof placeholder, an objection-handling block, and a single primary CTA repeated logically. Lead with outcome, not features. Keep it skimmable.",
+      "variables": [
+        {"key": "business_name", "label": "Business / brand name", "type": "text", "required": true, "default": ""},
+        {"key": "target_audience", "label": "Target audience", "type": "text", "required": true, "default": ""},
+        {"key": "core_outcome", "label": "Core outcome you deliver", "type": "text", "required": true, "default": ""},
+        {"key": "brand_voice", "label": "Brand voice", "type": "text", "required": false, "default": "confident, authoritative, dark-luxury cybernetic"}
+      ],
+      "output_format": "Full homepage copy blocks",
+      "recommended_model": "claude-opus-4-8",
+      "version": "1.0.0",
+      "active": true
+    },
+    {
+      "id": "PL-006",
+      "slug": "meta-elements",
+      "category": "SEO & AI Discoverability",
+      "prompt_name": "Meta Elements",
+      "description": "Write optimized meta titles and descriptions.",
+      "tags": ["SEO", "Web", "Technical"],
+      "prompt_template": "Act as a technical SEO specialist. For the page titled '{{page_topic}}' targeting keyword {{primary_keyword}}, write 3 meta title options (max 60 chars each, keyword near the front) and 3 meta description options (max 155 chars each, with a clear benefit and a soft CTA). Note the character count after each. Avoid clickbait that would raise bounce.",
+      "variables": [
+        {"key": "page_topic", "label": "Page topic / title", "type": "text", "required": true, "default": ""},
+        {"key": "primary_keyword", "label": "Primary keyword", "type": "text", "required": true, "default": ""}
+      ],
+      "output_format": "3 titles + 3 descriptions with char counts",
+      "recommended_model": "claude-haiku-4-5",
+      "version": "1.0.0",
+      "active": true
+    },
+    {
+      "id": "PL-007",
+      "slug": "ai-friendly-faqs",
+      "category": "SEO & AI Discoverability",
+      "prompt_name": "AI-Friendly FAQs",
+      "description": "Generate 5 question-based keywords for AI chatbots.",
+      "tags": ["SEO", "AI", "Discoverability"],
+      "prompt_template": "Act as a GEO (generative engine optimization) specialist. For {{business_name}} in the {{niche}} space, generate 5 natural-language questions a user would ask an AI assistant that should surface my brand. For each: write the question as a header, then a 2-3 sentence answer that is self-contained, factual, and citation-ready (an AI could quote it without surrounding context). Include my brand name naturally where credible.",
+      "variables": [
+        {"key": "business_name", "label": "Business / brand name", "type": "text", "required": true, "default": ""},
+        {"key": "niche", "label": "Niche / industry", "type": "text", "required": true, "default": ""}
+      ],
+      "output_format": "5 Q&A pairs, citation-ready",
+      "recommended_model": "claude-sonnet-4-6",
+      "version": "1.0.0",
+      "active": true
+    },
+    {
+      "id": "PL-008",
+      "slug": "3-month-content-calendar",
+      "category": "Content Creation",
+      "prompt_name": "3-Month Content Calendar",
+      "description": "Build a structured, long-term content roadmap.",
+      "tags": ["Content", "Planning", "Strategy"],
+      "prompt_template": "Act as a content strategist. Build a 12-week content calendar for {{business_name}} targeting {{target_audience}}. Goals: {{primary_goal}}. Publishing cadence: {{cadence}}. For each week give: a primary content piece (with format and topic), its funnel stage, the keyword/angle, and 2 repurposing assets derived from it. Sequence topics so they build narrative momentum toward {{primary_goal}}. Present as a week-by-week table.",
+      "variables": [
+        {"key": "business_name", "label": "Business / brand name", "type": "text", "required": true, "default": ""},
+        {"key": "target_audience", "label": "Target audience", "type": "text", "required": true, "default": ""},
+        {"key": "primary_goal", "label": "Primary 90-day goal", "type": "text", "required": true, "default": ""},
+        {"key": "cadence", "label": "Publishing cadence", "type": "text", "required": false, "default": "2 pieces/week"}
+      ],
+      "output_format": "12-week table",
+      "recommended_model": "claude-opus-4-8",
+      "version": "1.0.0",
+      "active": true
+    },
+    {
+      "id": "PL-009",
+      "slug": "blog-post-drafting",
+      "category": "Content Creation",
+      "prompt_name": "Blog Post Drafting",
+      "description": "Write full articles tailored to audience goals.",
+      "tags": ["Content", "Blogging", "Writing"],
+      "prompt_template": "Act as an expert content writer in the {{niche}} space. Write a complete blog post on '{{topic}}' for {{target_audience}}. Target keyword: {{primary_keyword}}. Length: {{word_count}} words. Brand voice: {{brand_voice}}. Open with the direct answer to the core question, use clear H2s, include one concrete example or mini case, and close with a single CTA toward {{cta_goal}}. Avoid filler and AI throat-clearing.",
+      "variables": [
+        {"key": "topic", "label": "Post topic", "type": "text", "required": true, "default": ""},
+        {"key": "niche", "label": "Niche / industry", "type": "text", "required": true, "default": ""},
+        {"key": "target_audience", "label": "Target audience", "type": "text", "required": true, "default": ""},
+        {"key": "primary_keyword", "label": "Primary keyword", "type": "text", "required": false, "default": ""},
+        {"key": "word_count", "label": "Word count", "type": "text", "required": false, "default": "1200"},
+        {"key": "brand_voice", "label": "Brand voice", "type": "text", "required": false, "default": "confident, authoritative"},
+        {"key": "cta_goal", "label": "CTA goal", "type": "text", "required": false, "default": "book a call"}
+      ],
+      "output_format": "Full blog post",
+      "recommended_model": "claude-opus-4-8",
+      "version": "1.0.0",
+      "active": true
+    },
+    {
+      "id": "PL-010",
+      "slug": "content-repurposing",
+      "category": "Content Creation",
+      "prompt_name": "Content Repurposing",
+      "description": "Turn a blog post into bite-sized social content.",
+      "tags": ["Content", "Social", "Scaling"],
+      "prompt_template": "Act as a content repurposing engine. Here is a source piece:\n\n{{source_content}}\n\nExtract its core ideas and repurpose into: 1 LinkedIn post (hook + value + CTA), 3 short-form hooks, 5 single-sentence quote-cards, 1 email teaser, and a 5-point carousel outline. Preserve the brand voice ({{brand_voice}}). Keep each asset standalone. Do not include any X/Twitter format.",
+      "variables": [
+        {"key": "source_content", "label": "Source content (paste blog/article)", "type": "textarea", "required": true, "default": ""},
+        {"key": "brand_voice", "label": "Brand voice", "type": "text", "required": false, "default": "confident, authoritative"}
+      ],
+      "output_format": "Multi-format repurposed pack",
+      "recommended_model": "claude-sonnet-4-6",
+      "version": "1.0.0",
+      "active": true
+    },
+    {
+      "id": "PL-011",
+      "slug": "case-studies",
+      "category": "Content Creation",
+      "prompt_name": "Case Studies",
+      "description": "Transform success stories into compelling case studies.",
+      "tags": ["Content", "Proof", "Sales"],
+      "prompt_template": "Act as a case-study writer. Turn this raw success story into a structured case study:\n\n{{raw_story}}\n\nUse the format: Challenge → Approach → Results (with specific metrics if present) → Client quote (draft a realistic placeholder if none given, clearly marked). Keep it credible and outcome-focused. End with a one-line takeaway that generalizes to other prospects in {{target_audience}}.",
+      "variables": [
+        {"key": "raw_story", "label": "Raw success story / notes", "type": "textarea", "required": true, "default": ""},
+        {"key": "target_audience", "label": "Target audience", "type": "text", "required": false, "default": ""}
+      ],
+      "output_format": "Structured case study",
+      "recommended_model": "claude-opus-4-8",
+      "version": "1.0.0",
+      "active": true
+    },
+    {
+      "id": "PL-012",
+      "slug": "customer-driven-ideation",
+      "category": "Content Creation",
+      "prompt_name": "Customer-Driven Ideation",
+      "description": "Generate blog ideas from frequent customer questions.",
+      "tags": ["Content", "Ideation", "Support"],
+      "prompt_template": "Act as a content strategist. Here are real questions my customers/prospects ask:\n\n{{customer_questions}}\n\nCluster them into themes, then for each theme propose 2 content pieces (title + angle + format) that answer the underlying need better than a one-off reply. Flag which 3 pieces would have the highest SEO + sales value and why.",
+      "variables": [
+        {"key": "customer_questions", "label": "Common customer questions", "type": "textarea", "required": true, "default": ""}
+      ],
+      "output_format": "Themed content ideas, prioritized",
+      "recommended_model": "claude-sonnet-4-6",
+      "version": "1.0.0",
+      "active": true
+    },
+    {
+      "id": "PL-013",
+      "slug": "weekly-content-planning",
+      "category": "Social Media",
+      "prompt_name": "Weekly Content Planning",
+      "description": "Create a full week of social media posts.",
+      "tags": ["Social", "Planning", "Engagement"],
+      "prompt_template": "Act as a social media manager. Plan a full week of posts for {{business_name}} on these platforms: {{platforms}} (never include X/Twitter). Theme of the week: {{weekly_theme}}. For each day give: platform, post copy, format (text/image/carousel/video), a hook, and a CTA. Vary post types across the week and tie each back to {{weekly_theme}}. Brand voice: {{brand_voice}}.",
+      "variables": [
+        {"key": "business_name", "label": "Business / brand name", "type": "text", "required": true, "default": ""},
+        {"key": "platforms", "label": "Platforms (exclude X/Twitter)", "type": "text", "required": true, "default": "LinkedIn, Instagram, Facebook"},
+        {"key": "weekly_theme", "label": "Theme of the week", "type": "text", "required": true, "default": ""},
+        {"key": "brand_voice", "label": "Brand voice", "type": "text", "required": false, "default": "confident, authoritative"}
+      ],
+      "output_format": "7-day post plan",
+      "recommended_model": "claude-sonnet-4-6",
+      "version": "1.0.0",
+      "active": true
+    },
+    {
+      "id": "PL-014",
+      "slug": "launch-announcements",
+      "category": "Social Media",
+      "prompt_name": "Launch Announcements",
+      "description": "Write copy for new product or service drops.",
+      "tags": ["Social", "Launch", "Product"],
+      "prompt_template": "Act as a launch copywriter. I'm launching {{product_name}}: {{product_summary}}. Key benefits: {{key_benefits}}. Write a launch announcement set: a teaser post (pre-launch), a launch-day post, and a follow-up urgency post. Each with hook, body, and CTA toward {{cta_goal}}. Match brand voice: {{brand_voice}}. No X/Twitter formats.",
+      "variables": [
+        {"key": "product_name", "label": "Product / service name", "type": "text", "required": true, "default": ""},
+        {"key": "product_summary", "label": "What it is", "type": "textarea", "required": true, "default": ""},
+        {"key": "key_benefits", "label": "Key benefits", "type": "textarea", "required": true, "default": ""},
+        {"key": "cta_goal", "label": "CTA goal", "type": "text", "required": false, "default": "join the waitlist"},
+        {"key": "brand_voice", "label": "Brand voice", "type": "text", "required": false, "default": "confident, authoritative"}
+      ],
+      "output_format": "3-post launch set",
+      "recommended_model": "claude-sonnet-4-6",
+      "version": "1.0.0",
+      "active": true
+    },
+    {
+      "id": "PL-015",
+      "slug": "review-management",
+      "category": "Social Media",
+      "prompt_name": "Review Management",
+      "description": "Respond professionally to negative reviews or comments.",
+      "tags": ["Social", "Reputation", "PR"],
+      "prompt_template": "Act as a brand reputation manager. Here is a negative review/comment:\n\n{{review_text}}\n\nWrite a professional public response that: acknowledges the concern without admitting fault unnecessarily, shows accountability, moves the resolution offline, and protects the brand's reputation to onlookers. Keep it calm and human. Then provide a separate one-line internal note on the likely root cause to fix.",
+      "variables": [
+        {"key": "review_text", "label": "The negative review / comment", "type": "textarea", "required": true, "default": ""}
+      ],
+      "output_format": "Public response + internal note",
+      "recommended_model": "claude-opus-4-8",
+      "version": "1.0.0",
+      "active": true
+    },
+    {
+      "id": "PL-016",
+      "slug": "campaign-planning",
+      "category": "Social Media",
+      "prompt_name": "Campaign Planning",
+      "description": "Outline seasonal marketing campaigns.",
+      "tags": ["Social", "Strategy", "Campaigns"],
+      "prompt_template": "Act as a campaign strategist. Design a {{duration}} seasonal campaign for {{business_name}} around {{occasion}}. Objective: {{objective}}. Deliver: campaign theme + tagline, 3 phases (tease/launch/close) with goals, channel mix (no X/Twitter), 5 content concepts, one promotional offer, and the 3 KPIs to track. Tie everything to the objective.",
+      "variables": [
+        {"key": "business_name", "label": "Business / brand name", "type": "text", "required": true, "default": ""},
+        {"key": "occasion", "label": "Season / occasion", "type": "text", "required": true, "default": ""},
+        {"key": "objective", "label": "Campaign objective", "type": "text", "required": true, "default": ""},
+        {"key": "duration", "label": "Duration", "type": "text", "required": false, "default": "4-week"}
+      ],
+      "output_format": "Campaign brief",
+      "recommended_model": "claude-opus-4-8",
+      "version": "1.0.0",
+      "active": true
+    },
+    {
+      "id": "PL-017",
+      "slug": "profile-optimization",
+      "category": "Social Media",
+      "prompt_name": "Profile Optimization",
+      "description": "Write standout bios for social profiles.",
+      "tags": ["Social", "Branding", "Setup"],
+      "prompt_template": "Act as a personal/brand positioning expert. Write optimized profile bios for {{name_or_brand}} for these platforms: {{platforms}}. Identity: {{identity_summary}}. For each platform, respect its length/style norms, lead with the value/outcome, include a credibility marker and a clear CTA. Provide 2 variants per platform (one authoritative, one approachable).",
+      "variables": [
+        {"key": "name_or_brand", "label": "Name or brand", "type": "text", "required": true, "default": ""},
+        {"key": "identity_summary", "label": "Who you are / what you do", "type": "textarea", "required": true, "default": ""},
+        {"key": "platforms", "label": "Platforms (exclude X/Twitter)", "type": "text", "required": true, "default": "LinkedIn, Instagram"}
+      ],
+      "output_format": "Bios, 2 variants per platform",
+      "recommended_model": "claude-sonnet-4-6",
+      "version": "1.0.0",
+      "active": true
+    },
+    {
+      "id": "PL-018",
+      "slug": "welcome-sequences",
+      "category": "Email Marketing",
+      "prompt_name": "Welcome Sequences",
+      "description": "Write automated email series for new subscribers.",
+      "tags": ["Email", "Automation", "Onboarding"],
+      "prompt_template": "Act as an email lifecycle strategist. Write a {{num_emails}}-email welcome sequence for new subscribers of {{business_name}} who opted in for {{lead_magnet}}. Goals: build trust and move toward {{primary_offer}}. For each email give: send-day, subject line (+1 alt), preview text, body, and CTA. Sequence the emotional arc from welcome → value → story/proof → soft pitch. Brand voice: {{brand_voice}}.",
+      "variables": [
+        {"key": "business_name", "label": "Business / brand name", "type": "text", "required": true, "default": ""},
+        {"key": "lead_magnet", "label": "What they opted in for", "type": "text", "required": true, "default": ""},
+        {"key": "primary_offer", "label": "Primary offer to lead toward", "type": "text", "required": true, "default": ""},
+        {"key": "num_emails", "label": "Number of emails", "type": "text", "required": false, "default": "5"},
+        {"key": "brand_voice", "label": "Brand voice", "type": "text", "required": false, "default": "confident, authoritative"}
+      ],
+      "output_format": "Email sequence",
+      "recommended_model": "claude-opus-4-8",
+      "version": "1.0.0",
+      "active": true
+    },
+    {
+      "id": "PL-019",
+      "slug": "promotional-broadcasts",
+      "category": "Email Marketing",
+      "prompt_name": "Promotional Broadcasts",
+      "description": "Craft emails to sell specific offers.",
+      "tags": ["Email", "Sales", "Promotions"],
+      "prompt_template": "Act as a direct-response email copywriter. Write a promotional email selling {{offer}} ({{offer_details}}) to {{target_audience}}. Include: 3 subject line options, preview text, a hook, the value stack, an urgency/scarcity element ({{urgency}}), objection handling, and a strong single CTA. Keep it persuasive but not spammy. Brand voice: {{brand_voice}}.",
+      "variables": [
+        {"key": "offer", "label": "Offer name", "type": "text", "required": true, "default": ""},
+        {"key": "offer_details", "label": "Offer details / price", "type": "textarea", "required": true, "default": ""},
+        {"key": "target_audience", "label": "Target audience", "type": "text", "required": true, "default": ""},
+        {"key": "urgency", "label": "Urgency / scarcity", "type": "text", "required": false, "default": "limited-time"},
+        {"key": "brand_voice", "label": "Brand voice", "type": "text", "required": false, "default": "confident, authoritative"}
+      ],
+      "output_format": "Promotional email",
+      "recommended_model": "claude-opus-4-8",
+      "version": "1.0.0",
+      "active": true
+    },
+    {
+      "id": "PL-020",
+      "slug": "win-back-campaigns",
+      "category": "Email Marketing",
+      "prompt_name": "Win-Back Campaigns",
+      "description": "Re-engage inactive or cold subscribers.",
+      "tags": ["Email", "Retention", "Campaigns"],
+      "prompt_template": "Act as a retention marketer. Write a 3-email win-back sequence for subscribers of {{business_name}} who haven't engaged in {{inactive_period}}. Email 1: pattern-interrupt 'we miss you' with value. Email 2: a compelling reason to return ({{incentive}}). Email 3: a respectful break-up email with an easy re-opt-in. Each with subject options, body, and CTA. Tone: warm, not desperate.",
+      "variables": [
+        {"key": "business_name", "label": "Business / brand name", "type": "text", "required": true, "default": ""},
+        {"key": "inactive_period", "label": "Inactivity period", "type": "text", "required": false, "default": "90 days"},
+        {"key": "incentive", "label": "Re-engagement incentive", "type": "text", "required": false, "default": "an exclusive offer"}
+      ],
+      "output_format": "3-email win-back sequence",
+      "recommended_model": "claude-sonnet-4-6",
+      "version": "1.0.0",
+      "active": true
+    },
+    {
+      "id": "PL-021",
+      "slug": "post-purchase-follow-ups",
+      "category": "Email Marketing",
+      "prompt_name": "Post-Purchase Follow-Ups",
+      "description": "Check in with customers post-purchase to build loyalty.",
+      "tags": ["Email", "Loyalty", "Support"],
+      "prompt_template": "Act as a customer success email writer. Write a post-purchase follow-up sequence for customers who bought {{product}}. Goals: ensure they get value, reduce refunds, invite a review, and tee up {{next_offer}}. Emails: (1) onboarding/quick win, (2) check-in + help resources, (3) review/referral request, (4) relevant next step. Each with subject + body + CTA. Brand voice: {{brand_voice}}.",
+      "variables": [
+        {"key": "product", "label": "Product purchased", "type": "text", "required": true, "default": ""},
+        {"key": "next_offer", "label": "Next offer to introduce", "type": "text", "required": false, "default": ""},
+        {"key": "brand_voice", "label": "Brand voice", "type": "text", "required": false, "default": "confident, authoritative"}
+      ],
+      "output_format": "Post-purchase email sequence",
+      "recommended_model": "claude-sonnet-4-6",
+      "version": "1.0.0",
+      "active": true
+    },
+    {
+      "id": "PL-022",
+      "slug": "response-templates",
+      "category": "Customer Service",
+      "prompt_name": "Response Templates",
+      "description": "Create templated replies for common inquiries.",
+      "tags": ["Support", "Templates", "Efficiency"],
+      "prompt_template": "Act as a customer support lead. Here are our most common inquiries:\n\n{{common_inquiries}}\n\nFor each, write a reusable response template with placeholders like [customer_name] and [order_id]. Keep them warm, clear, and on-brand ({{brand_voice}}). Add a one-line note on when to escalate to a human.",
+      "variables": [
+        {"key": "common_inquiries", "label": "Common inquiries", "type": "textarea", "required": true, "default": ""},
+        {"key": "brand_voice", "label": "Brand voice", "type": "text", "required": false, "default": "helpful, professional"}
+      ],
+      "output_format": "Templated replies",
+      "recommended_model": "claude-haiku-4-5",
+      "version": "1.0.0",
+      "active": true
+    },
+    {
+      "id": "PL-023",
+      "slug": "comprehensive-faq-docs",
+      "category": "Customer Service",
+      "prompt_name": "Comprehensive FAQ Docs",
+      "description": "Draft thorough support documentation.",
+      "tags": ["Support", "Docs", "Self-Service"],
+      "prompt_template": "Act as a technical documentation writer. For {{product_or_service}} ({{description}}), draft a comprehensive FAQ / help doc covering setup, common issues, billing, and policies. Organize by category, write each answer to be self-contained and skimmable, and flag any answers that need a screenshot or link placeholder. Aim to deflect {{deflection_goal}} of repetitive tickets.",
+      "variables": [
+        {"key": "product_or_service", "label": "Product / service", "type": "text", "required": true, "default": ""},
+        {"key": "description", "label": "Brief description", "type": "textarea", "required": true, "default": ""},
+        {"key": "deflection_goal", "label": "Ticket deflection goal", "type": "text", "required": false, "default": "the majority"}
+      ],
+      "output_format": "Categorized FAQ doc",
+      "recommended_model": "claude-sonnet-4-6",
+      "version": "1.0.0",
+      "active": true
+    },
+    {
+      "id": "PL-024",
+      "slug": "conflict-resolution",
+      "category": "Customer Service",
+      "prompt_name": "Conflict Resolution",
+      "description": "Script responses to de-escalate difficult situations.",
+      "tags": ["Support", "Reputation", "PR"],
+      "prompt_template": "Act as a conflict de-escalation specialist. Here is the situation:\n\n{{situation}}\n\nWrite a response that validates the customer's feelings, takes ownership where appropriate, offers a concrete resolution ({{resolution_options}}), and preserves the relationship. Provide a calmer 'first reply' and a firmer 'if they escalate' variant. Keep dignity on both sides.",
+      "variables": [
+        {"key": "situation", "label": "The difficult situation", "type": "textarea", "required": true, "default": ""},
+        {"key": "resolution_options", "label": "Resolution options you can offer", "type": "textarea", "required": false, "default": ""}
+      ],
+      "output_format": "Two-variant de-escalation script",
+      "recommended_model": "claude-opus-4-8",
+      "version": "1.0.0",
+      "active": true
+    },
+    {
+      "id": "PL-025",
+      "slug": "policy-drafting",
+      "category": "Customer Service",
+      "prompt_name": "Policy Drafting",
+      "description": "Draft essential pages like return policies or TOS.",
+      "tags": ["Support", "Legal", "Operations"],
+      "prompt_template": "Act as a business operations writer (not a lawyer — note this disclaimer in the output). Draft a {{policy_type}} for {{business_name}} ({{business_description}}). Cover the standard sections for this policy type in plain, clear language. Use bracketed placeholders for specifics like timeframes and contact info. End with a clear note that a qualified attorney should review before publishing.",
+      "variables": [
+        {"key": "policy_type", "label": "Policy type (e.g. Returns, TOS, Privacy)", "type": "text", "required": true, "default": ""},
+        {"key": "business_name", "label": "Business name", "type": "text", "required": true, "default": ""},
+        {"key": "business_description", "label": "Business description", "type": "textarea", "required": true, "default": ""}
+      ],
+      "output_format": "Draft policy document",
+      "recommended_model": "claude-opus-4-8",
+      "version": "1.0.0",
+      "active": true
+    },
+    {
+      "id": "PL-026",
+      "slug": "lead-magnet-landing-pages",
+      "category": "Sales & Lead Gen",
+      "prompt_name": "Lead Magnet Landing Pages",
+      "description": "Write high-converting copy for free resource downloads.",
+      "tags": ["Sales", "Web", "Conversion"],
+      "prompt_template": "Act as a landing page conversion copywriter. Write opt-in page copy for the lead magnet '{{lead_magnet}}' ({{lead_magnet_description}}) targeting {{target_audience}}. Deliver: headline + subhead, 3-5 bullet benefits ('you'll learn/get...'), a credibility line, a form-area microcopy, and a CTA button label. Make the value feel bigger than the 'cost' of an email. Brand voice: {{brand_voice}}.",
+      "variables": [
+        {"key": "lead_magnet", "label": "Lead magnet name", "type": "text", "required": true, "default": ""},
+        {"key": "lead_magnet_description", "label": "What it is", "type": "textarea", "required": true, "default": ""},
+        {"key": "target_audience", "label": "Target audience", "type": "text", "required": true, "default": ""},
+        {"key": "brand_voice", "label": "Brand voice", "type": "text", "required": false, "default": "confident, authoritative"}
+      ],
+      "output_format": "Landing page copy",
+      "recommended_model": "claude-opus-4-8",
+      "version": "1.0.0",
+      "active": true
+    },
+    {
+      "id": "PL-027",
+      "slug": "sales-email-sequences",
+      "category": "Sales & Lead Gen",
+      "prompt_name": "Sales Email Sequences",
+      "description": "Create multi-step drip campaigns to close warm leads.",
+      "tags": ["Sales", "Email", "Automation"],
+      "prompt_template": "Act as a sales sequence strategist. Write a {{num_emails}}-email drip to convert warm leads for {{offer}} ({{offer_details}}), audience {{target_audience}}. Arc: problem agitation → solution → proof/case → objection handling → offer + urgency → final call. Each email: send-day, subject (+alt), body, single CTA toward {{cta_goal}}. Persuasive, specific, no hype clichés.",
+      "variables": [
+        {"key": "offer", "label": "Offer", "type": "text", "required": true, "default": ""},
+        {"key": "offer_details", "label": "Offer details / price", "type": "textarea", "required": true, "default": ""},
+        {"key": "target_audience", "label": "Target audience", "type": "text", "required": true, "default": ""},
+        {"key": "num_emails", "label": "Number of emails", "type": "text", "required": false, "default": "5"},
+        {"key": "cta_goal", "label": "CTA goal", "type": "text", "required": false, "default": "purchase"}
+      ],
+      "output_format": "Sales drip sequence",
+      "recommended_model": "claude-opus-4-8",
+      "version": "1.0.0",
+      "active": true
+    },
+    {
+      "id": "PL-028",
+      "slug": "product-descriptions",
+      "category": "Sales & Lead Gen",
+      "prompt_name": "Product Descriptions",
+      "description": "Write e-commerce descriptions highlighting benefits.",
+      "tags": ["Sales", "Copywriting", "E-com"],
+      "prompt_template": "Act as an e-commerce copywriter. Write a product description for {{product_name}}: {{product_details}}. Audience: {{target_audience}}. Deliver: a benefit-led headline, a short persuasive paragraph, 4-6 scannable feature→benefit bullets, and a sensory/outcome closing line. Optimize subtly for the keyword {{keyword}}. Provide a short (50-word) and long (120-word) version.",
+      "variables": [
+        {"key": "product_name", "label": "Product name", "type": "text", "required": true, "default": ""},
+        {"key": "product_details", "label": "Features / specs", "type": "textarea", "required": true, "default": ""},
+        {"key": "target_audience", "label": "Target audience", "type": "text", "required": false, "default": ""},
+        {"key": "keyword", "label": "SEO keyword", "type": "text", "required": false, "default": ""}
+      ],
+      "output_format": "Short + long descriptions",
+      "recommended_model": "claude-sonnet-4-6",
+      "version": "1.0.0",
+      "active": true
+    },
+    {
+      "id": "PL-029",
+      "slug": "elevator-pitches",
+      "category": "Sales & Lead Gen",
+      "prompt_name": "Elevator Pitches",
+      "description": "Craft concise, persuasive pitches for your business.",
+      "tags": ["Sales", "Strategy", "Pitching"],
+      "prompt_template": "Act as a pitch coach. Craft elevator pitches for {{business_name}} ({{offer_summary}}) aimed at {{audience}}. Deliver 3 lengths: a 10-second one-liner, a 30-second version, and a 60-second version. Each must name the audience, the problem, the unique mechanism, and the outcome. End each with a natural conversation-opening question. Voice: {{brand_voice}}.",
+      "variables": [
+        {"key": "business_name", "label": "Business / brand name", "type": "text", "required": true, "default": ""},
+        {"key": "offer_summary", "label": "What you offer", "type": "textarea", "required": true, "default": ""},
+        {"key": "audience", "label": "Who you're pitching", "type": "text", "required": true, "default": ""},
+        {"key": "brand_voice", "label": "Brand voice", "type": "text", "required": false, "default": "confident, authoritative"}
+      ],
+      "output_format": "3 pitches (10s/30s/60s)",
+      "recommended_model": "claude-sonnet-4-6",
+      "version": "1.0.0",
+      "active": true
+    },
+    {
+      "id": "PL-030",
+      "slug": "90-day-action-plans",
+      "category": "Business Strategy",
+      "prompt_name": "90-Day Action Plans",
+      "description": "Map out immediate strategic business goals.",
+      "tags": ["Strategy", "Operations", "Planning"],
+      "prompt_template": "Act as a fractional COO. Build a 90-day action plan for {{business_name}} to achieve {{primary_goal}}. Current state: {{current_state}}. Constraints: {{constraints}}. Structure into 3 thirty-day sprints, each with: theme, top 3 outcomes, the weekly key actions, the metric that proves progress, and the single biggest risk. End with the one highest-leverage action to do first. Be concrete and sequenced.",
+      "variables": [
+        {"key": "business_name", "label": "Business / brand name", "type": "text", "required": true, "default": ""},
+        {"key": "primary_goal", "label": "Primary 90-day goal", "type": "text", "required": true, "default": ""},
+        {"key": "current_state", "label": "Current state", "type": "textarea", "required": true, "default": ""},
+        {"key": "constraints", "label": "Constraints (time/budget/team)", "type": "textarea", "required": false, "default": "solopreneur, lean budget"}
+      ],
+      "output_format": "3-sprint 90-day plan",
+      "recommended_model": "claude-opus-4-8",
+      "version": "1.0.0",
+      "active": true
+    },
+    {
+      "id": "PL-031",
+      "slug": "revenue-optimization",
+      "category": "Business Strategy",
+      "prompt_name": "Revenue Optimization",
+      "description": "Identify new monetization or upsell opportunities.",
+      "tags": ["Strategy", "Finance", "Growth"],
+      "prompt_template": "Act as a monetization strategist. My business: {{business_name}} — current model: {{current_model}}, current offers: {{offers}}, audience: {{audience}}. Identify the top monetization and upsell opportunities I'm leaving on the table. For each: the mechanism, the effort-to-revenue ratio, the pricing logic, and the fastest test to validate it. Rank by speed-to-cash. Include at least one recurring-revenue idea.",
+      "variables": [
+        {"key": "business_name", "label": "Business / brand name", "type": "text", "required": true, "default": ""},
+        {"key": "current_model", "label": "Current revenue model", "type": "textarea", "required": true, "default": ""},
+        {"key": "offers", "label": "Current offers / pricing", "type": "textarea", "required": true, "default": ""},
+        {"key": "audience", "label": "Audience", "type": "text", "required": false, "default": ""}
+      ],
+      "output_format": "Ranked monetization opportunities",
+      "recommended_model": "claude-opus-4-8",
+      "version": "1.0.0",
+      "active": true
+    },
+    {
+      "id": "PL-032",
+      "slug": "partnership-pitches",
+      "category": "Business Strategy",
+      "prompt_name": "Partnership Pitches",
+      "description": "Write outreach messages for B2B collaborations.",
+      "tags": ["Strategy", "Networking", "B2B"],
+      "prompt_template": "Act as a partnerships lead. Write outreach to {{target_partner}} ({{partner_context}}) proposing a collaboration with {{business_name}}. The mutual value: {{value_prop}}. Deliver: a cold-outreach version and a warm-intro version. Each: a specific, flattering opener (no generic praise), a one-line 'why us', a concrete first-step proposal, and a low-friction CTA. Keep it short and respect their time.",
+      "variables": [
+        {"key": "target_partner", "label": "Target partner", "type": "text", "required": true, "default": ""},
+        {"key": "partner_context", "label": "What they do / why them", "type": "textarea", "required": true, "default": ""},
+        {"key": "business_name", "label": "Your business", "type": "text", "required": true, "default": ""},
+        {"key": "value_prop", "label": "Mutual value proposition", "type": "textarea", "required": true, "default": ""}
+      ],
+      "output_format": "Cold + warm outreach variants",
+      "recommended_model": "claude-opus-4-8",
+      "version": "1.0.0",
+      "active": true
+    },
+    {
+      "id": "PL-033",
+      "slug": "process-streamlining",
+      "category": "Business Strategy",
+      "prompt_name": "Process Streamlining",
+      "description": "Find bottlenecks and document better internal workflows.",
+      "tags": ["Strategy", "Operations", "Efficiency"],
+      "prompt_template": "Act as an operations efficiency consultant. Here is my current process:\n\n{{current_process}}\n\nMap it step by step, flag bottlenecks, redundancies, and manual steps that could be automated. Then deliver a streamlined version as a clear SOP, noting which steps to automate (and the likely tool/approach) versus keep manual. End with the single change that would save the most time.",
+      "variables": [
+        {"key": "current_process", "label": "Describe the current process", "type": "textarea", "required": true, "default": ""}
+      ],
+      "output_format": "Bottleneck analysis + streamlined SOP",
+      "recommended_model": "claude-opus-4-8",
+      "version": "1.0.0",
+      "active": true
+    }
+  ]
+}
